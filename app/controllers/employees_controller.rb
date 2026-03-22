@@ -17,7 +17,7 @@ class EmployeesController < ApplicationController
     if employee.save
       render json: employee, status: :created
     else
-      render json: { errors: employee.errors }, status: :unprocessable_entity
+      render json: { errors: employee.errors }, status: :unprocessable_content
     end
   end
 

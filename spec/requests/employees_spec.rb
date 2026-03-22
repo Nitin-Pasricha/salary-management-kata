@@ -30,7 +30,7 @@ RSpec.describe "Employees API", type: :request do
            params: { employee: { full_name: "", job_title: "", country: "", salary: nil } },
            as: :json
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       json = response.parsed_body
       expect(json["errors"]["full_name"]).to include("can't be blank")
       expect(json["errors"]["job_title"]).to include("can't be blank")

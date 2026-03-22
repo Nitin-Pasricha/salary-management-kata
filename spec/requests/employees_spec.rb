@@ -27,7 +27,7 @@ RSpec.describe "Employees API", type: :request do
 
     it "returns 422 with errors when required fields are missing" do
       post "/employees",
-           params: { employee: {} },
+           params: { employee: { full_name: "", job_title: "", country: "", salary: nil } },
            as: :json
 
       expect(response).to have_http_status(:unprocessable_entity)
@@ -36,6 +36,14 @@ RSpec.describe "Employees API", type: :request do
       expect(json["errors"]["job_title"]).to include("can't be blank")
       expect(json["errors"]["country"]).to include("can't be blank")
       expect(json["errors"]["salary"]).to include("can't be blank")
+    end
+
+    it "returns 400 when employee params are missing entirely" do
+      post "/employees",
+           params: {},
+           as: :json
+
+      expect(response).to have_http_status(:bad_request)
     end
   end
 end

@@ -69,4 +69,23 @@ RSpec.describe "Employees API", type: :request do
       expect(response.parsed_body).to eq([])
     end
   end
+
+  describe "GET /employees/:id" do
+    it "returns the employee" do
+      employee = Employee.create!(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: 100_000)
+
+      get "/employees/#{employee.id}", as: :json
+
+      expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json["full_name"]).to eq("Nitin Pasricha")
+      expect(json["id"]).to eq(employee.id)
+    end
+
+    it "returns 404 when employee does not exist" do
+      get "/employees/999", as: :json
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

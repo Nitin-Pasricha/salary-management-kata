@@ -4,6 +4,13 @@ class EmployeesController < ApplicationController
     render json: employees
   end
 
+  def show
+    employee = Employee.find(params[:id])
+    render json: employee
+  rescue ActiveRecord::RecordNotFound
+    render json: { error: "Employee with id #{params[:id]} not found" }, status: :not_found
+  end
+
   def create
     employee = Employee.new(employee_params)
 

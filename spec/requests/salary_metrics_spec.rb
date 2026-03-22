@@ -32,7 +32,6 @@ RSpec.describe "Salary Metrics API", type: :request do
       expect(json["max"]).to eq(0)
       expect(json["avg"]).to eq(0)
     end
-
   end
 
   describe "GET /salary_metrics?job_title=..." do

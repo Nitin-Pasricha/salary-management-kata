@@ -88,4 +88,40 @@ RSpec.describe "Employees API", type: :request do
       expect(response).to have_http_status(:not_found)
     end
   end
+
+  describe "PUT /employees/:id" do
+    it "updates the employee and returns 200" do
+      employee = Employee.create!(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: 100_000)
+
+      put "/employees/#{employee.id}",
+          params: { employee: { job_title: "Senior Software Engineer", salary: 150_000 } },
+          as: :json
+
+      expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json["job_title"]).to eq("Senior Software Engineer")
+      expect(json["salary"]).to eq("150000.0")
+      expect(json["full_name"]).to eq("Nitin Pasricha")
+    end
+
+    it "returns 422 with errors when update is invalid" do
+      employee = Employee.create!(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: 100_000)
+
+      put "/employees/#{employee.id}",
+          params: { employee: { full_name: "" } },
+          as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      json = response.parsed_body
+      expect(json["errors"]["full_name"]).to include("can't be blank")
+    end
+
+    it "returns 404 when employee does not exist" do
+      put "/employees/999",
+          params: { employee: { job_title: "Manager" } },
+          as: :json
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

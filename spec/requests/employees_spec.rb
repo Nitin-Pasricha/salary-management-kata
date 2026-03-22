@@ -126,12 +126,14 @@ RSpec.describe "Employees API", type: :request do
   end
 
   describe "DELETE /employees/:id" do
-    it "deletes the employee and returns 204" do
+    it "deletes the employee and returns success message" do
       employee = Employee.create!(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: 100_000)
 
       delete "/employees/#{employee.id}", as: :json
 
-      expect(response).to have_http_status(:no_content)
+      expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json["message"]).to eq("Employee with id #{employee.id} deleted successfully")
       expect(Employee.find_by(id: employee.id)).to be_nil
     end
 

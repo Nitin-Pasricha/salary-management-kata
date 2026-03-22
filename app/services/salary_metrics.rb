@@ -9,4 +9,14 @@ class SalaryMetrics
       { min: min, max: max, avg: salaries.sum / salaries.size.to_f }
     end
   end
+
+  def self.by_job_title(job_title)
+    salaries = Employee.where(job_title: job_title).pluck(:salary)
+
+    if salaries.empty?
+      { avg: 0 }
+    else
+      { avg: salaries.sum / salaries.size.to_f }
+    end
+  end
 end

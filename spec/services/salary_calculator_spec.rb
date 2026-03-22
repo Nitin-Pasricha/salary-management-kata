@@ -33,5 +33,15 @@ RSpec.describe SalaryCalculator do
       expect(result[:tds]).to eq(0)
       expect(result[:net]).to eq(100_000)
     end
+
+    it "uses stored salary when gross_salary is not provided" do
+      employee = Employee.create!(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: 80_000)
+
+      result = described_class.new(employee).calculate
+
+      expect(result[:gross]).to eq(80_000)
+      expect(result[:tds]).to eq(8_000)
+      expect(result[:net]).to eq(72_000)
+    end
   end
 end

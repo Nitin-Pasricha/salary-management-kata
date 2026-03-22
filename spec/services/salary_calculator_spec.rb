@@ -23,5 +23,15 @@ RSpec.describe SalaryCalculator do
       expect(result[:tds]).to eq(12_000)
       expect(result[:net]).to eq(88_000)
     end
+
+    it "applies no deductions for other countries" do
+      employee = Employee.create!(full_name: "Hans Muller", job_title: "Software Engineer", country: "Germany", salary: 100_000)
+
+      result = described_class.new(employee, gross_salary: 100_000).calculate
+
+      expect(result[:gross]).to eq(100_000)
+      expect(result[:tds]).to eq(0)
+      expect(result[:net]).to eq(100_000)
+    end
   end
 end

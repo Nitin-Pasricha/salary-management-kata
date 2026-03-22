@@ -15,9 +15,9 @@ RSpec.describe "Salary Calculations API", type: :request do
       json = response.parsed_body
       expect(json["employee_id"]).to eq(employee.id)
       expect(json["country"]).to eq("India")
-      expect(json["gross"]).to eq("100000.0")
-      expect(json["tds"]).to eq("10000.0")
-      expect(json["net"]).to eq("90000.0")
+      expect(json["gross"]).to eq(100_000.0)
+      expect(json["tds"]).to eq(10_000.0)
+      expect(json["net"]).to eq(90_000.0)
     end
 
     it "uses stored salary when gross_salary is not provided" do
@@ -29,9 +29,9 @@ RSpec.describe "Salary Calculations API", type: :request do
 
       expect(response).to have_http_status(:ok)
       json = response.parsed_body
-      expect(json["gross"]).to eq("80000.0")
-      expect(json["tds"]).to eq("8000.0")
-      expect(json["net"]).to eq("72000.0")
+      expect(json["gross"]).to eq(80_000.0)
+      expect(json["tds"]).to eq(8_000.0)
+      expect(json["net"]).to eq(72_000.0)
     end
 
     it "returns 404 when employee does not exist" do

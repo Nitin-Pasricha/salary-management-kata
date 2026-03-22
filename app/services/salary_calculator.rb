@@ -6,7 +6,7 @@ class SalaryCalculator
 
   def initialize(employee, gross_salary: nil)
     @country = employee.country
-    @gross = gross_salary || employee.salary
+    @gross = (gross_salary || employee.salary).to_f
   end
 
   def calculate

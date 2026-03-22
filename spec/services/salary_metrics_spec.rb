@@ -27,4 +27,18 @@ RSpec.describe SalaryMetrics do
       expect(result[:avg]).to eq(0)
     end
   end
+
+  describe ".by_job_title" do
+    it "returns average salary for a given job title across all countries" do
+      result = described_class.by_job_title("Software Engineer")
+
+      expect(result[:avg]).to be_within(0.01).of(116_666.67)
+    end
+
+    it "returns zero when no employees exist with the job title" do
+      result = described_class.by_job_title("Designer")
+
+      expect(result[:avg]).to eq(0)
+    end
+  end
 end

@@ -7,6 +7,7 @@ Rails.application.routes.draw do
 
   resources :employees
   post "salary_calculations", to: "salary_calculations#create"
+  get "salary_metrics", to: "salary_metrics#index"
 
   # Defines the root path route ("/")
   # root "posts#index"

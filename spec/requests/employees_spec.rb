@@ -24,5 +24,18 @@ RSpec.describe "Employees API", type: :request do
       expect(json["salary"]).to eq("100000.0")
       expect(json["id"]).to be_present
     end
+
+    it "returns 422 with errors when required fields are missing" do
+      post "/employees",
+           params: { employee: {} },
+           as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      json = response.parsed_body
+      expect(json["errors"]["full_name"]).to include("can't be blank")
+      expect(json["errors"]["job_title"]).to include("can't be blank")
+      expect(json["errors"]["country"]).to include("can't be blank")
+      expect(json["errors"]["salary"]).to include("can't be blank")
+    end
   end
 end

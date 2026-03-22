@@ -34,4 +34,24 @@ RSpec.describe "Salary Metrics API", type: :request do
     end
 
   end
+
+  describe "GET /salary_metrics?job_title=..." do
+    it "returns average salary for a given job title" do
+      get "/salary_metrics", params: { job_title: "Software Engineer" }
+
+      expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json["job_title"]).to eq("Software Engineer")
+      expect(json["avg"]).to be_within(0.01).of(116_666.67)
+    end
+
+    it "returns zero when no employees exist with the job title" do
+      get "/salary_metrics", params: { job_title: "Designer" }
+
+      expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json["job_title"]).to eq("Designer")
+      expect(json["avg"]).to eq(0)
+    end
+  end
 end

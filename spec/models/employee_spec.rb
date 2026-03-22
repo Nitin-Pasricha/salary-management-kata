@@ -55,4 +55,18 @@ RSpec.describe "Employee", type: :model do
       expect(employee.errors[:salary]).to include("must be greater than or equal to 0")
     end
   end
+
+  describe "normalization" do
+    it "downcases country and job_title before saving" do
+      employee = Employee.create!(
+        full_name: "Nitin Pasricha",
+        job_title: "Software Engineer",
+        country: "India",
+        salary: 100_000
+      )
+
+      expect(employee.country).to eq("india")
+      expect(employee.job_title).to eq("software engineer")
+    end
+  end
 end

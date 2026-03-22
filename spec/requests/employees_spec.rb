@@ -46,4 +46,27 @@ RSpec.describe "Employees API", type: :request do
       expect(response).to have_http_status(:bad_request)
     end
   end
+
+  describe "GET /employees" do
+    it "returns a list of all employees" do
+      Employee.create!(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: 100_000)
+      Employee.create!(full_name: "Rahul Sharma", job_title: "Product Manager", country: "India", salary: 120_000)
+
+      get "/employees", as: :json
+
+      expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json.size).to eq(2)
+
+      full_names = json.map { |e| e["full_name"] }
+      expect(full_names).to contain_exactly("Nitin Pasricha", "Rahul Sharma")
+    end
+
+    it "returns an empty array when no employees exist" do
+      get "/employees", as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body).to eq([])
+    end
+  end
 end

@@ -23,4 +23,30 @@ RSpec.describe "Employee", type: :model do
     expect(employee.country).to eq("India")
     expect(employee.salary).to eq(100_000)
   end
+
+  describe "validations" do
+    it "is invalid without a full_name" do
+      employee = Employee.new(job_title: "Software Engineer", country: "India", salary: 100_000)
+      expect(employee).not_to be_valid
+      expect(employee.errors[:full_name]).to include("can't be blank")
+    end
+
+    it "is invalid without a job_title" do
+      employee = Employee.new(full_name: "Nitin Pasricha", country: "India", salary: 100_000)
+      expect(employee).not_to be_valid
+      expect(employee.errors[:job_title]).to include("can't be blank")
+    end
+
+    it "is invalid without a country" do
+      employee = Employee.new(full_name: "Nitin Pasricha", job_title: "Software Engineer", salary: 100_000)
+      expect(employee).not_to be_valid
+      expect(employee.errors[:country]).to include("can't be blank")
+    end
+
+    it "is invalid without a salary" do
+      employee = Employee.new(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India")
+      expect(employee).not_to be_valid
+      expect(employee.errors[:salary]).to include("can't be blank")
+    end
+  end
 end

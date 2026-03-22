@@ -48,5 +48,11 @@ RSpec.describe "Employee", type: :model do
       expect(employee).not_to be_valid
       expect(employee.errors[:salary]).to include("can't be blank")
     end
+
+    it "is invalid with a negative salary" do
+      employee = Employee.new(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: -5000)
+      expect(employee).not_to be_valid
+      expect(employee.errors[:salary]).to include("must be greater than or equal to 0")
+    end
   end
 end

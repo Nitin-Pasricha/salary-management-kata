@@ -41,5 +41,17 @@ RSpec.describe "Salary Calculations API", type: :request do
 
       expect(response).to have_http_status(:not_found)
     end
+
+    it "returns 422 when gross_salary is not a valid number" do
+      employee = Employee.create!(full_name: "Nitin Pasricha", job_title: "Software Engineer", country: "India", salary: 100_000)
+
+      post "/salary_calculations",
+           params: { employee_id: employee.id, gross_salary: "abc" },
+           as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      json = response.parsed_body
+      expect(json["error"]).to eq("gross_salary must be a valid number")
+    end
   end
 end

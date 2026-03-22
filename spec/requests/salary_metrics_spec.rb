@@ -54,4 +54,14 @@ RSpec.describe "Salary Metrics API", type: :request do
       expect(json["avg"]).to eq(0)
     end
   end
+
+  describe "GET /salary_metrics with no params" do
+    it "returns 422 when neither country nor job_title is provided" do
+      get "/salary_metrics"
+
+      expect(response).to have_http_status(:unprocessable_content)
+      json = response.parsed_body
+      expect(json["error"]).to eq("Either country or job_title must be provided")
+    end
+  end
 end

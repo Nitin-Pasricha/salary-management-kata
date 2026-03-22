@@ -14,7 +14,7 @@ RSpec.describe "Salary Calculations API", type: :request do
       expect(response).to have_http_status(:ok)
       json = response.parsed_body
       expect(json["employee_id"]).to eq(employee.id)
-      expect(json["country"]).to eq("India")
+      expect(json["country"]).to eq("india")
       expect(json["gross"]).to eq(100_000.0)
       expect(json["tds"]).to eq(10_000.0)
       expect(json["net"]).to eq(90_000.0)

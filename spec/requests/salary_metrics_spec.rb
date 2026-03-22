@@ -12,22 +12,22 @@ RSpec.describe "Salary Metrics API", type: :request do
 
   describe "GET /salary_metrics?country=..." do
     it "returns min, max, and average salary for a given country" do
-      get "/salary_metrics", params: { country: "India" }
+      get "/salary_metrics", params: { country: "india" }
 
       expect(response).to have_http_status(:ok)
       json = response.parsed_body
-      expect(json["country"]).to eq("India")
+      expect(json["country"]).to eq("india")
       expect(json["min"]).to eq(80_000)
       expect(json["max"]).to eq(120_000)
       expect(json["avg"]).to eq(100_000)
     end
 
     it "returns zeroes when no employees exist for the country" do
-      get "/salary_metrics", params: { country: "Germany" }
+      get "/salary_metrics", params: { country: "germany" }
 
       expect(response).to have_http_status(:ok)
       json = response.parsed_body
-      expect(json["country"]).to eq("Germany")
+      expect(json["country"]).to eq("germany")
       expect(json["min"]).to eq(0)
       expect(json["max"]).to eq(0)
       expect(json["avg"]).to eq(0)
@@ -37,20 +37,20 @@ RSpec.describe "Salary Metrics API", type: :request do
 
   describe "GET /salary_metrics?job_title=..." do
     it "returns average salary for a given job title" do
-      get "/salary_metrics", params: { job_title: "Software Engineer" }
+      get "/salary_metrics", params: { job_title: "software engineer" }
 
       expect(response).to have_http_status(:ok)
       json = response.parsed_body
-      expect(json["job_title"]).to eq("Software Engineer")
+      expect(json["job_title"]).to eq("software engineer")
       expect(json["avg"]).to be_within(0.01).of(116_666.67)
     end
 
     it "returns zero when no employees exist with the job title" do
-      get "/salary_metrics", params: { job_title: "Designer" }
+      get "/salary_metrics", params: { job_title: "designer" }
 
       expect(response).to have_http_status(:ok)
       json = response.parsed_body
-      expect(json["job_title"]).to eq("Designer")
+      expect(json["job_title"]).to eq("designer")
       expect(json["avg"]).to eq(0)
     end
   end

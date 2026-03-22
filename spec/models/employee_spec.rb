@@ -19,8 +19,8 @@ RSpec.describe "Employee", type: :model do
 
     expect(employee).to be_persisted
     expect(employee.full_name).to eq("Nitin Pasricha")
-    expect(employee.job_title).to eq("Software Engineer")
-    expect(employee.country).to eq("India")
+    expect(employee.job_title).to eq("software engineer")
+    expect(employee.country).to eq("india")
     expect(employee.salary).to eq(100_000)
   end
 

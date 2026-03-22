@@ -12,7 +12,7 @@ RSpec.describe SalaryMetrics do
 
   describe ".by_country" do
     it "returns min, max, and average salary for a given country" do
-      result = described_class.by_country("India")
+      result = described_class.by_country("india")
 
       expect(result[:min]).to eq(80_000)
       expect(result[:max]).to eq(120_000)
@@ -30,7 +30,7 @@ RSpec.describe SalaryMetrics do
 
   describe ".by_job_title" do
     it "returns average salary for a given job title across all countries" do
-      result = described_class.by_job_title("Software Engineer")
+      result = described_class.by_job_title("software engineer")
 
       expect(result[:avg]).to be_within(0.01).of(116_666.67)
     end

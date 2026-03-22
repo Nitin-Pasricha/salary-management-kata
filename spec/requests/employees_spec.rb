@@ -19,8 +19,8 @@ RSpec.describe "Employees API", type: :request do
       expect(response).to have_http_status(:created)
       json = response.parsed_body
       expect(json["full_name"]).to eq("Nitin Pasricha")
-      expect(json["job_title"]).to eq("Software Engineer")
-      expect(json["country"]).to eq("India")
+      expect(json["job_title"]).to eq("software engineer")
+      expect(json["country"]).to eq("india")
       expect(json["salary"]).to eq("100000.0")
       expect(json["id"]).to be_present
     end
@@ -99,7 +99,7 @@ RSpec.describe "Employees API", type: :request do
 
       expect(response).to have_http_status(:ok)
       json = response.parsed_body
-      expect(json["job_title"]).to eq("Senior Software Engineer")
+      expect(json["job_title"]).to eq("senior software engineer")
       expect(json["salary"]).to eq("150000.0")
       expect(json["full_name"]).to eq("Nitin Pasricha")
     end

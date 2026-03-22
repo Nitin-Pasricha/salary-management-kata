@@ -6,7 +6,7 @@ A Rails API-only application for managing employees, calculating salary deductio
 
 ### Prerequisites
 
-- Ruby 3.2.0
+- Ruby 3.3.0
 - Bundler
 
 ### Installation
